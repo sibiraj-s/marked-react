@@ -7,3 +7,5 @@ declare module '*?raw' {
 
 declare module 'react-lowlight';
 declare module 'highlight.js/*';
+
+declare module '*.css';

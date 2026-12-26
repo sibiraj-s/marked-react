@@ -42,31 +42,31 @@
     "prepublishOnly": "is-ci || (npm run build && publint)"
   },
   "dependencies": {
-    "html-entities": "^2.6.0",
-    "marked": "^17.0.4"
+    "html-entities": "^2.6.2",
+    "marked": "^18.4.4"
   },
   "devDependencies": {
-    "@commitlint/cli": "^21.2.3",
-    "@storybook/react": "^10.6.1",
-    "@storybook/react-vite": "^10.6.1",
-    "@types/react": "^19.3.0",
+    "@commitlint/cli": "^21.3.0",
+    "@storybook/react": "^11.1.0",
+    "@storybook/react-vite": "^11.1.0",
+    "@types/react": "^19.3.4",
     "@types/react-dom": "^19.3.0",
-    "@vitest/coverage-v8": "^5.0.4",
+    "@vitest/coverage-v8": "^5.1.2",
     "commitlint-config-non-conventional": "^1.0.1",
-    "highlight.js": "^11.12.0",
+    "highlight.js": "^11.13.0",
     "husky": "^9.1.7",
     "is-ci": "^4.1.0",
-    "lint-staged": "^17.6.0",
-    "oxfmt": "^0.72.0",
-    "oxlint": "^1.87.0",
+    "lint-staged": "^17.7.1",
+    "oxfmt": "^0.84.0",
+    "oxlint": "^1.99.0",
     "publint": "^0.3.25",
-    "react": "^19.3.0",
-    "react-dom": "^19.3.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
     "react-lowlight": "^3.1.1",
-    "storybook": "^10.6.1",
-    "tsdown": "^0.23.1",
-    "typescript": "^6.0.3",
-    "vitest": "^5.0.4"
+    "storybook": "^11.1.0",
+    "tsdown": "^0.23.12",
+    "typescript": "^7.1.2",
+    "vitest": "^5.1.2"
   },
   "peerDependencies": {
     "react": "^16.8.0 || >=17.0.0"
