@@ -40,6 +40,8 @@ root.render(<Markdown># Hello world!</Markdown>);
 - **breaks** [`boolean`] - Add `br` tag on single line breaks. Requires `gfm` to be `true`
 - **gfm** [`boolean`] - Use approved [Github Flavoured Markdown](https://github.github.com/gfm/)
 - **isInline**[`boolean`] - Parse [inline](https://marked.js.org/using_advanced#inline) markdown.
+- **renderer** [`object`] - Custom renderer. Override how an element is rendered, or render the tokens of a marked extension.
+- **instance** [`Marked`] - A custom [marked instance](https://marked.js.org/using_advanced#instance), to use marked extensions, hooks, `walkTokens` or a custom tokenizer.
 
 ## Syntax highlight code blocks
 
@@ -71,6 +73,53 @@ Some awesome options available to highlight code
 - [react-syntax-highlighter]
 - [react-lowlight]
 - [react-refractor]
+
+## Marked extensions
+
+Pass a [marked instance](https://marked.js.org/using_advanced#instance) to use [marked extensions](https://marked.js.org/using_pro#extensions). The tokenizer, `walkTokens` and the `preprocess` and `processAllTokens` hooks of the instance are used as is.
+
+The renderer of a marked extension returns an HTML string, which cannot be rendered as a React element. Add a method named after the token type to the `renderer` to render the token with React instead.
+
+```js
+import { Marked } from 'marked';
+import Markdown from 'marked-react';
+
+// highlights text, ==like this==
+const highlight = {
+  name: 'highlight',
+  level: 'inline',
+  start: (src) => src.indexOf('=='),
+  tokenizer(src) {
+    const match = /^==([^=\n]+?)==/.exec(src);
+
+    if (match) {
+      return {
+        type: 'highlight',
+        raw: match[0],
+        text: match[1],
+        tokens: this.lexer.inlineTokens(match[1]),
+      };
+    }
+  },
+};
+
+const instance = new Marked({ extensions: [highlight] });
+
+const renderer = {
+  // called with the token, child tokens can be rendered with `this.parser`
+  highlight(token) {
+    return <mark>{this.parser.parseInline(token.tokens)}</mark>;
+  },
+};
+
+root.render(<Markdown instance={instance} renderer={renderer} value="Some ==highlighted **text**==" />);
+```
+
+- Use `this.parser.parseInline(tokens)` for inline tokens and `this.parser.parse(tokens)` for block tokens. Write the renderer as a method or a `function`, an arrow function has no `this`.
+- A token without a renderer is not rendered, and a warning is logged.
+- The `gfm` and `breaks` options of the instance are used, unless they are set as props.
+- Async instances are not supported, since React renders synchronously. The `postprocess` hook is not called, since no HTML string is created.
+- In TypeScript, use the `TokenRenderer` type for these methods.
 
 [marked]: https://marked.js.org/
 [demo]: https://sibiraj-s.github.io/marked-react/
