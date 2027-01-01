@@ -13,6 +13,19 @@ class ReactParser {
 
   constructor(options: ReactParserOptions) {
     this.renderer = options.renderer;
+    this.renderer.parser = this;
+  }
+
+  #parseCustomToken(token: Tokens.Generic): ReactNode {
+    if (this.renderer.hasTokenRenderer(token.type)) {
+      return this.renderer.renderToken(token);
+    }
+
+    // eslint-disable-next-line no-console
+    console.warn(
+      `[marked-react]: No renderer found for the token "${token.type}", add a "${token.type}" method to the renderer to render it`,
+    );
+    return null;
   }
 
   parse(tokens: Token[]): ReactNode[] {
@@ -116,8 +129,7 @@ class ReactParser {
         }
 
         default: {
-          console.warn(`Token with "${token.type}" type was not found`); // eslint-disable-line no-console
-          return null;
+          return this.#parseCustomToken(token as Tokens.Generic);
         }
       }
     });
@@ -176,8 +188,7 @@ class ReactParser {
         }
 
         default: {
-          console.warn(`Token with "${token.type}" type was not found`); // eslint-disable-line no-console
-          return null;
+          return this.#parseCustomToken(token as Tokens.Generic);
         }
       }
     });
