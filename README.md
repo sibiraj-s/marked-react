@@ -121,6 +121,15 @@ root.render(<Markdown instance={instance} renderer={renderer} value="Some ==high
 - Async instances are not supported, since React renders synchronously. The `postprocess` hook is not called, since no HTML string is created.
 - In TypeScript, use the `TokenRenderer` type for these methods.
 
+Examples with some of the marked extensions
+
+- [marked-katex-extension](./examples/extension-katex.jsx)
+- [marked-alert](./examples/extension-alert.jsx)
+- [marked-footnote](./examples/extension-footnote.jsx)
+- [marked-emoji](./examples/extension-emoji.jsx)
+
+Extensions that only change the HTML renderer of marked, like `marked-gfm-heading-id`, have no effect. Override the matching method of the `renderer` instead.
+
 [marked]: https://marked.js.org/
 [demo]: https://sibiraj-s.github.io/marked-react/
 [react-lowlight]: https://github.com/rexxars/react-lowlight
