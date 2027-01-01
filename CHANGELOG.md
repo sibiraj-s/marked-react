@@ -13,6 +13,16 @@ All notable changes to this project will be documented in this file.
 > - Documentation
 > - Internal
 
+## v4.1.0 (2027-01-01)
+
+#### Bug Fixes
+
+- Preserve literal HTML entities in inline code ([30a33ce](https://github.com/sibiraj-s/marked-react/commit/30a33ce))
+
+#### Dependency Updates
+
+- Update marked to v18 ([d9deb78](https://github.com/sibiraj-s/marked-react/commit/d9deb78))
+
 ## v4.0.1 (2026-11-16)
 
 #### Bug Fixes
