@@ -144,6 +144,29 @@ const cases = [
     html: '<p><code>hey there</code></p>',
   },
   {
+    title: 'preserve literal named entities in codespans',
+    markdown: 'Write `&amp;` or `&lt;div&gt;` in HTML.',
+    html: '<p>Write <code>&amp;amp;</code> or <code>&amp;lt;div&amp;gt;</code> in HTML.</p>',
+  },
+  {
+    title: 'preserve literal numeric entities in nested codespans',
+    markdown: '**`&#239; &#xB0;`**',
+    html: '<p><strong><code>&amp;#239; &amp;#xB0;</code></strong></p>',
+  },
+  {
+    title: 'preserve literal entities in inline-only mode',
+    markdown: '`&copy;`',
+    html: '<code>&amp;copy;</code>',
+    props: {
+      isInline: true,
+    },
+  },
+  {
+    title: 'decode entities only in surrounding prose, not code',
+    markdown: 'Caf&#233; uses `&eacute;` and `<a>&</a>`.',
+    html: '<p>Café uses <code>&amp;eacute;</code> and <code>&lt;a&gt;&amp;&lt;/a&gt;</code>.</p>',
+  },
+  {
     title: 'html without any changes',
     markdown: '<div>hello world!</div>',
     html: '&lt;div&gt;hello world!&lt;/div&gt;',

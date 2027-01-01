@@ -146,7 +146,8 @@ class ReactParser {
         }
 
         case 'codespan': {
-          return this.renderer.codespan(unescape(token.text));
+          // Marked keeps code span text literal; React escapes it when rendering.
+          return this.renderer.codespan(token.text);
         }
 
         case 'link': {
