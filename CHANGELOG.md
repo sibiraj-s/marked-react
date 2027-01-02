@@ -13,6 +13,18 @@ All notable changes to this project will be documented in this file.
 > - Documentation
 > - Internal
 
+## v4.2.0 (2027-01-02)
+
+#### Features
+
+- Render custom tokens of marked extensions with the renderer ([f7a9321](https://github.com/sibiraj-s/marked-react/commit/f7a9321))
+- Use options, hooks and walkTokens of the marked instance ([196b07b](https://github.com/sibiraj-s/marked-react/commit/196b07b))
+
+#### Documentation
+
+- Document marked extensions ([3aacf25](https://github.com/sibiraj-s/marked-react/commit/3aacf25))
+- Add examples for marked extensions ([78e6579](https://github.com/sibiraj-s/marked-react/commit/78e6579))
+
 ## v4.1.0 (2027-01-01)
 
 #### Bug Fixes
